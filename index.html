@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Mobilization & Borrowing Decisions Survey</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen py-10 px-4">
+  <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10">
+    
+    <!-- Header -->
+    <div id="form-container">
+      <div class="mb-8 border-b border-slate-100 pb-6">
+        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Finance Industry Survey</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">How do you make decisions on borrowing (capital mobilization)?</h1>
+        <p class="text-slate-600 mt-3 text-sm leading-relaxed">
+          Thank you for taking 2–3 minutes to share your perspective. Responses are completely anonymous and collected for research/learning purposes only.
+        </p>
+      </div>
+
+      <form id="surveyForm" class="space-y-6">
+        <!-- Q1 -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-900 mb-2">1. Which best describes your current role or sector in finance?</label>
+          <select name="role_sector" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <option value="">Select an option...</option>
+            <option value="Corporate Banking / Lending">Corporate Banking / Lending</option>
+            <option value="Corporate Finance / Treasury">Corporate Finance / Treasury</option>
+            <option value="Investment Banking / Capital Markets">Investment Banking / Capital Markets</option>
+            <option value="Retail / SME Banking">Retail / SME Banking</option>
+            <option value="Private Equity / Venture Capital">Private Equity / Venture Capital</option>
+            <option value="Advisory / Consulting / Audit">Advisory / Consulting / Audit</option>
+            <option value="Fintech / Other">Fintech / Other</option>
+          </select>
+        </div>
+
+        <!-- Q2 -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-900 mb-2">2. Years of experience in the finance industry?</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label class="border border-slate-200 rounded-lg p-2.5 text-center text-sm cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="experience_years" value="1-3 years" required class="mr-1"> 1–3 yrs
+            </label>
+            <label class="border border-slate-200 rounded-lg p-2.5 text-center text-sm cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="experience_years" value="4-7 years" class="mr-1"> 4–7 yrs
+            </label>
+            <label class="border border-slate-200 rounded-lg p-2.5 text-center text-sm cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="experience_years" value="8-15 years" class="mr-1"> 8–15 yrs
+            </label>
+            <label class="border border-slate-200 rounded-lg p-2.5 text-center text-sm cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="experience_years" value="15+ years" class="mr-1"> 15+ yrs
+            </label>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-900 mb-2">3. What is the single most decisive factor when evaluating whether to borrow or mobilize debt?</label>
+          <select name="primary_decision_factor" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <option value="">Select an option...</option>
+            <option value="Cost of capital / Interest rate">Cost of capital / Interest rate</option>
+            <option value="Cash flow coverage / Repayment capacity">Cash flow coverage / Repayment capacity</option>
+            <option value="Covenant flexibility & collateral terms">Covenant flexibility & collateral terms</option>
+            <option value="Tax shield / Optimal capital structure">Tax shield / Optimal capital structure</option>
+            <option value="Speed of execution / Access to liquidity">Speed of execution / Access to liquidity</option>
+            <option value="Market timing & macroeconomic outlook">Market timing & macroeconomic outlook</option>
+          </select>
+        </div>
+
+        <!-- Q4 (Core Open-ended Question) -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-900 mb-1">4. How do you actually make decisions on borrowing (capital mobilization)?</label>
+          <p class="text-xs text-slate-500 mb-2">Walk me briefly through your mental model, framework, or process (e.g., models you run, red flags, stakeholders).</p>
+          <textarea name="borrowing_approach" required rows="4" placeholder="Share your thoughts here..." class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+        </div>
+
+        <!-- Q5 -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-900 mb-2">5. If forced to choose, which matters more when structuring debt?</label>
+          <select name="rate_vs_flexibility" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <option value="">Select an option...</option>
+            <option value="Lowest possible interest rate">Lowest possible interest rate (even with stricter covenants)</option>
+            <option value="Maximum flexibility">Maximum flexibility (even at a slightly higher rate)</option>
+            <option value="Balanced / Depends strictly on the cycle">Balanced / Depends strictly on the economic cycle</option>
+          </select>
+        </div>
+
+        <!-- Q6 (Checkboxes) -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-900 mb-2">6. Which capital sources do you deal with most often? (Check all that apply)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+            <label class="flex items-center space-x-2"><input type="checkbox" name="capital_sources" value="Bank Term Loans" class="rounded"> <span>Bank Term Loans</span></label>
+            <label class="flex items-center space-x-2"><input type="checkbox" name="capital_sources" value="Revolving Credit Lines" class="rounded"> <span>Revolving Credit Lines</span></label>
+            <label class="flex items-center space-x-2"><input type="checkbox" name="capital_sources" value="Corporate Bonds / Commercial Paper" class="rounded"> <span>Corporate Bonds / Commercial Paper</span></label>
+            <label class="flex items-center space-x-2"><input type="checkbox" name="capital_sources" value="Private Credit / Direct Lending" class="rounded"> <span>Private Credit / Direct Lending</span></label>
+            <label class="flex items-center space-x-2"><input type="checkbox" name="capital_sources" value="Equity / Hybrid Instruments" class="rounded"> <span>Equity / Hybrid Instruments</span></label>
+            <label class="flex items-center space-x-2"><input type="checkbox" name="capital_sources" value="Trade Finance / Asset-Backed" class="rounded"> <span>Trade Finance / Asset-Backed</span></label>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-900 mb-2">7. What is the biggest mistake or challenge you see organizations make when mobilizing capital?</label>
+          <textarea name="biggest_challenge" rows="3" placeholder="Optional, but very helpful..." class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition shadow-sm">
+          Submit Response
+        </button>
+        <p id="errorMsg" class="text-red-600 text-sm hidden text-center"></p>
+      </form>
+    </div>
+
+    <!-- Thank You Screen -->
+    <div id="thank-you" class="hidden text-center py-12">
+      <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">✓</div>
+      <h2 class="text-2xl font-bold text-slate-900">Thank you for sharing your insights!</h2>
+      <p class="text-slate-600 mt-2 text-sm">Your response has been safely recorded. I really appreciate you taking the time to help out.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // --- PASTE YOUR SUPABASE CREDENTIALS BELOW ---
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    // ---------------------------------------------
+
+    const { createClient } = supabase;
+    const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    document.getElementById('surveyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const errorMsg = document.getElementById('errorMsg');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      errorMsg.classList.add('hidden');
+
+      const form = e.target;
+      const checkedSources = Array.from(form.querySelectorAll('input[name="capital_sources"]:checked')).map(el => el.value);
+
+      const payload = {
+        role_sector: form.role_sector.value,
+        experience_years: form.experience_years.value,
+        primary_decision_factor: form.primary_decision_factor.value,
+        borrowing_approach: form.borrowing_approach.value,
+        rate_vs_flexibility: form.rate_vs_flexibility.value,
+        capital_sources: checkedSources,
+        biggest_challenge: form.biggest_challenge.value
+      };
+
+      const { error } = await client.from('survey_responses').insert([payload]);
+
+      if (error) {
+        errorMsg.textContent = 'Something went wrong saving your response. Please try again.';
+        errorMsg.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Submit Response';
+      } else {
+        document.getElementById('form-container').classList.add('hidden');
+        document.getElementById('thank-you').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

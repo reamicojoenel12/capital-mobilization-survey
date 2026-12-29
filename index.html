@@ -155,7 +155,7 @@
       const { error } = await client.from('survey_responses').insert([payload]);
 
       if (error) {
-        errorMsg.textContent = 'Something went wrong saving your response. Please try again.';
+        errorMsg.textContent = 'Error: ' + error.message;
         errorMsg.classList.remove('hidden');
         btn.disabled = false;
         btn.textContent = 'Submit Response';
